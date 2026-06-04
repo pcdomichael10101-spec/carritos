@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏁 Corrida do Conhecimento</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to bottom,#4fc3f7,#e3f2fd);
+    text-align:center;
+}
+
+#capa{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.painel{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,.2);
+    width:80%;
+    max-width:700px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:20px;
+    margin:10px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#game{
+    display:none;
+    padding:20px;
+}
+
+#corrida{
+    font-size:25px;
+    margin:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="capa">
+<div class="painel">
+
+<h1>🏁 CORRIDA DO CONHECIMENTO 🏁</h1>
+
+<h2>🚗 Transformações da Matéria 🚙</h2>
+
+<p>
+❤️ Você tem 3 vidas<br>
+⭐ Acerte para avançar<br>
+🏆 Vença a corrida!
+</p>
+
+<button onclick="iniciarJogo()">
+▶️ INICIAR JOGO
+</button>
+
+</div>
+</div>
+
+<div id="game">
+
+<h1>🏁 Corrida das Transformações da Matéria 🏁</h1>
+
+<h2 id="status"></h2>
+
+<div id="corrida"></div>
+
+<h2 id="pergunta"></h2>
+
+<div id="opcoes"></div>
+
+<button onclick="location.reload()">
+🔄 Resetar Jogo
+</button>
+
+</div>
+
+<script>
+
+function iniciarJogo(){
+    document.getElementById("capa").style.display="none";
+    document.getElementById("game").style.display="block";
+}
+
+let vidas=3;
+let pontos=0;
+let jogador=0;
+let rival=0;
+let atual=0;
+
+const perguntas=[
+
+{
+p:"Quando o gelo derrete ocorre:",
+o:["Evaporação","Fusão","Condensação"],
+r:1
+},
+
+{
+p:"Quando a água líquida vira vapor:",
+o:["Solidificação","Fusão","Evaporação"],
+r:2
+},
+
+{
+p:"Quando o vapor vira líquido:",
+o:["Condensação","Sublimação","Solidificação"],
+r:0
+},
+
+{
+p:"Quando a água vira gelo:",
+o:["Solidificação","Fusão","Evaporação"],
+r:0
+},
+
+{
+p:"Passagem direta do sólido para gasoso:",
+o:["Sublimação","Fusão","Condensação"],
+r:0
+}
+
+];
+
+function atualizar(){
+
+document.getElementById("status").innerHTML =
+"❤️".repeat(vidas) + " | ⭐ " + pontos + " pontos";
+
+document.getElementById("corrida").innerHTML =
+"🚗" + "=".repeat(jogador) + "🏁<br><br>" +
+"🚙" + "=".repeat(rival) + "🏁";
+
+}
+
+function fim(msg){
+
+document.getElementById("game").innerHTML = `
+<h1>${msg}</h1>
+
+<h2>⭐ Pontuação: ${pontos}</h2>
+
+<button onclick="location.reload()">
+🔄 Jogar Novamente
+</button>
+`;
+
+}
+
+function carregar(){
+
+if(vidas <= 0){
+
+fim("💀 GAME OVER<br><br>😂 PERDEU BUT!");
+return;
+
+}
+
+if(jogador >= 25){
+
+fim("🏆 VOCÊ VENCEU!<br><br>😱 MEU DEUS TROPA, ELE(A) ACERTOU!");
+return;
+
+}
+
+if(atual >= perguntas.length){
+atual = 0;
+}
+
+let q = perguntas[atual];
+
+document.getElementById("pergunta").textContent = q.p;
+
+let op = document.getElementById("opcoes");
+
+op.innerHTML = "";
+
+q.o.forEach((texto,i)=>{
+
+let btn = document.createElement("button");
+
+btn.textContent = texto;
+
+btn.onclick = ()=>{
+
+if(i === q.r){
+
+alert("✅ VOCÊ É BOM!");
+
+pontos += 100;
+jogador += 5;
+
+}else{
+
+alert("😂 PRESTA ATENÇÃO NA AULA, MISERA!");
+
+vidas--;
+rival += 4;
+
+}
+
+atual++;
+
+atualizar();
+carregar();
+
+};
+
+op.appendChild(btn);
+
+});
+
+}
+
+atualizar();
+carregar();
+
+</script>
+
+</body>
+</html>
